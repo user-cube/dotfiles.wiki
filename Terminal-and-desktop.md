@@ -26,6 +26,10 @@ The status bar, at the bottom: workspaces, the focused app, Spotify, Slack / Dis
 - CPU updates every 5 s, RAM every 15 s.
 - Per machine: `~/.config/sketchybar/aws_profiles` and `checks` (see `checks.example`).
 
+## ssh
+
+[`.config/ssh/controlmaster.conf`](https://github.com/user-cube/dotfiles/blob/main/.config/ssh/controlmaster.conf): ssh defaults (ControlMaster: a second connection to a host reuses the first). The playbook adds `Include ~/.config/ssh/*.conf` at the top of `~/.ssh/config`; the rest of that file stays per machine.
+
 ## borders
 
 JankyBorders draws the focused window's border ([`.config/borders/bordersrc`](https://github.com/user-cube/dotfiles/blob/main/.config/borders/bordersrc)); `dotfiles-sync` restarts it.

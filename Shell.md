@@ -2,6 +2,8 @@
 
 zsh with Oh My Zsh and Powerlevel10k. Reference: [`.config/zsh/README.md`](https://github.com/user-cube/dotfiles/blob/main/.config/zsh/README.md).
 
+The Oh My Zsh plugins from `custom/plugins` are cloned at pinned commits by the playbook: zsh-autosuggestions (it also suggests from completions), fzf-tab, and zsh-syntax-highlighting, which must stay last. Oh My Zsh only notes its updates at startup; `omz update` when you want.
+
 ## Where things go
 
 - `~/.zshrc` is **overwritten** on every sync. Never edit it on the machine.
@@ -29,8 +31,10 @@ Aliases: `vim` is nvim, `cat` is bat, `lz` lazygit, `lzd` lazydocker, `cd` is zo
 - **Tab** completes in an fzf list (fzf-tab), hidden files included
 - **Ctrl+T** picks a file, **Ctrl+G** a folder, **Ctrl+R** a history entry, with previews (Ctrl+G, not Alt+C: Option belongs to AeroSpace)
 - **↑ and Ctrl+R** see what other panes and sessions ran since this one's last prompt
-- **Esc Esc** puts `sudo` in front, **Ctrl+O** copies the line, `copypath`, `extract FILE`, `ofd` / `cdf` (Finder)
-- History: 100 000 entries shared between panes, duplicates kept once, a leading space keeps a command out, and a line that looks like it holds a token is never saved
+- **Esc Esc** puts `sudo` in front, **Ctrl+O** copies the line, `copypath [file]`, `extract FILE`, `ofd` / `cdf` (Finder), `quick-look FILE`
+- History: 100 000 entries shared between panes, with start time and duration (`history -i`), duplicates kept once, `!!` / `!$` expanded onto the line before it runs, a leading space keeps a command out, and a line that looks like it holds a token is never saved
+- fzf lists with `fd` (hidden files in, `.gitignore` respected) and previews with `bat` / `ls`
+- `~/.krew/bin` is on the PATH (`kubectl neat`, `tree`, `view-secret`, `who-can`), with their Tab completion from `.config/kubectl/complete/`
 - `EDITOR` is nvim (git commit, `kubectl edit`, lazygit and k9s `e`)
 
 ## Startup time

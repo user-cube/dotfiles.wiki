@@ -14,6 +14,10 @@ Commits are signed with SSH keys (through the Bitwarden SSH agent when it runs),
 
 `pull` rebases (autostash), `fetch` prunes branches and tags, conflicts in `zdiff3` with `rerere` (a conflict resolved once resolves itself, staged), histogram diffs with moved lines colored, `push` sets the upstream and sends the annotated tags, branches and tags newest first, `main` for new repos, `status` through fsmonitor, the diff in the commit editor, `autoSquash` for `fixup!` commits.
 
+## Global gitignore
+
+[`.config/git/ignore`](https://github.com/user-cube/dotfiles/blob/main/.config/git/ignore): macOS and editor files, tool state (`.direnv/`, `.terraform/`), and env files as a safety net (`.env`, `.env.*`, but not `.env.example`; `git add -f` overrides).
+
 ## Global hooks
 
 Run in every repo as config-based hooks (git 2.54+), next to each repo's own `.git/hooks`, wired in [`.gitconfig-hooks`](https://github.com/user-cube/dotfiles/blob/main/.gitconfig-hooks):
